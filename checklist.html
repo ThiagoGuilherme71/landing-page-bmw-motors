@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist de Funcionalidades - BMW Motorrad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #DF2935, #FF3B47);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            color: #999;
+            font-size: 1.125rem;
+        }
+        
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .icon {
+            font-size: 2rem;
+        }
+        
+        .checklist {
+            list-style: none;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .checklist-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(5px);
+        }
+        
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #DF2935;
+            border-radius: 6px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .checkbox.checked {
+            background: #DF2935;
+        }
+        
+        .checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-weight: bold;
+        }
+        
+        .item-content {
+            flex: 1;
+        }
+        
+        .item-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .item-description {
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-card {
+            background: rgba(223, 41, 53, 0.1);
+            border: 1px solid rgba(223, 41, 53, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #DF2935;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .btn-launch {
+            display: inline-block;
+            background: linear-gradient(135deg, #DF2935, #FF3B47);
+            color: white;
+            padding: 1.25rem 3rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.125rem;
+            text-decoration: none;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(223, 41, 53, 0.3);
+        }
+        
+        .btn-launch:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(223, 41, 53, 0.5);
+        }
+        
+        .tech-stack {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+            height: 8px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #DF2935, #FF3B47);
+            width: 100%;
+            animation: fillProgress 1s ease;
+        }
+        
+        @keyframes fillProgress {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏍️ BMW Motorrad V2.0</h1>
+            <p class="subtitle">Sistema Completo de E-commerce - Checklist de Funcionalidades</p>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </header>
+
+        <div class="section">
+            <h2 class="section-title">
+                <span class="icon">🛒</span>
+                Sistema de Carrinho de Compras
+            </h2>
+            <ul class="checklist">
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Adicionar produtos ao carrinho</div>
+                        <div class="item-description">Clique no ícone do carrinho em qualquer produto</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Contador de itens no menu</div>
+                        <div class="item-description">Badge vermelho mostra quantidade total</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Persistência com localStorage</div>
+                        <div class="item-description">Carrinho mantém itens após recarregar página</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Controle de quantidade (+/-)</div>
+                        <div class="item-description">Ajuste a quantidade de cada produto</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Remover itens (botão X)</div>
+                        <div class="item-description">Remova produtos individualmente</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Cálculo automático do total</div>
+                        <div class="item-description">Total atualizado em tempo real</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Finalizar compra (simulado)</div>
+                        <div class="item-description">Botão com confirmação e notificação</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">
+                <span class="icon">🔍</span>
+                Modal de Detalhes do Produto
+            </h2>
+            <ul class="checklist">
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Galeria de imagens interativa</div>
+                        <div class="item-description">Imagem principal + thumbnails clicáveis</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Descrição completa do produto</div>
+                        <div class="item-description">Texto detalhado sobre o produto</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Sistema de avaliações (★)</div>
+                        <div class="item-description">Estrelas + número de reviews</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Lista de características</div>
+                        <div class="item-description">6 features com checkmarks</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Especificações técnicas</div>
+                        <div class="item-description">Tabela completa de specs</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Adicionar ao carrinho no modal</div>
+                        <div class="item-description">Botão integrado no modal</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">
+                <span class="icon">📅</span>
+                Sistema de Agendamento (Test Ride)
+            </h2>
+            <ul class="checklist">
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Formulário completo</div>
+                        <div class="item-description">Nome, email, telefone, data, modelo</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Validação em tempo real</div>
+                        <div class="item-description">Feedback instantâneo de erros</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Seleção de modelo BMW</div>
+                        <div class="item-description">Dropdown com 5 modelos disponíveis</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Data mínima (hoje)</div>
+                        <div class="item-description">Não permite agendar no passado</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Checkbox de termos</div>
+                        <div class="item-description">Obrigatório aceitar termos</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Simulação de envio</div>
+                        <div class="item-description">Loading + confirmação</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">
+                <span class="icon">🔔</span>
+                Sistema de Notificações & Extras
+            </h2>
+            <ul class="checklist">
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Toast Notifications</div>
+                        <div class="item-description">4 tipos: Success, Error, Warning, Info</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Newsletter funcional</div>
+                        <div class="item-description">Formulário no footer com validação</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Menu hambúrguer mobile</div>
+                        <div class="item-description">Navegação responsiva completa</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Smooth scroll</div>
+                        <div class="item-description">Navegação suave entre seções</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Parallax effect</div>
+                        <div class="item-description">Hero section com parallax</div>
+                    </div>
+                </li>
+                <li class="checklist-item">
+                    <div class="checkbox checked"></div>
+                    <div class="item-content">
+                        <div class="item-title">Animações premium</div>
+                        <div class="item-description">15+ animações diferentes</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">
+                <span class="icon">📊</span>
+                Estatísticas do Projeto
+            </h2>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">~600</div>
+                    <div class="stat-label">Linhas JavaScript</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">~1300</div>
+                    <div class="stat-label">Linhas CSS</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Sistemas Principais</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Modais Interativos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Animações</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Responsivo</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">
+                <span class="icon">🚀</span>
+                Tecnologias Utilizadas
+            </h2>
+            <div class="tech-stack">
+                <span class="tech-badge">HTML5 Semântico</span>
+                <span class="tech-badge">CSS3 Moderno</span>
+                <span class="tech-badge">JavaScript ES6+</span>
+                <span class="tech-badge">CSS Grid</span>
+                <span class="tech-badge">Flexbox</span>
+                <span class="tech-badge">Custom Properties</span>
+                <span class="tech-badge">LocalStorage API</span>
+                <span class="tech-badge">Intersection Observer</span>
+                <span class="tech-badge">Form Validation</span>
+                <span class="tech-badge">Event Delegation</span>
+                <span class="tech-badge">Template Literals</span>
+                <span class="tech-badge">Arrow Functions</span>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="index.html" class="btn-launch">🏍️ Abrir Landing Page</a>
+        </div>
+
+        <footer>
+            <p>Desenvolvido por Victor Mascarenhas & Thiago Guilherme</p>
+            <p>BMW Motorrad V2.0 - Full E-commerce System</p>
+            <p style="margin-top: 1rem; font-size: 0.875rem;">Fevereiro 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // Interatividade do checklist
+        document.querySelectorAll('.checklist-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const checkbox = item.querySelector('.checkbox');
+                checkbox.classList.toggle('checked');
+            });
+        });
+    </script>
+</body>
+</html>
