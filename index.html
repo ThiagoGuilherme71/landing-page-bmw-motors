@@ -4,136 +4,444 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BMW Motorrad - Descubra a melhor forma de explorar sua cidade com as motos BMW. Qualidade, performance e estilo alemão.">
+    <meta name="keywords" content="BMW, motorrad, motos, motocicletas, BMW bikes, produtos BMW">
     <link rel="shortcut icon" href="imagens/BMW.ico" type="image/x-icon">
-    <link href="/css/estilo.css" rel="stylesheet" type="text/css">
+    <link href="css/estilo.css" rel="stylesheet" type="text/css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,700;1,300;1,500&display=swap"
-        rel="stylesheet">
-    <title>Avaliação 01</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,500&display=swap" rel="stylesheet">
+    <title>BMW Motorrad - The Ultimate Riding Experience</title>
 </head>
 
 <body>
+    <!-- Menu Mobile Toggle -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+    
     <main>
         <header>
-            <div class="topo">
-                <img src="imagens/ARQUIVOS_EDITADOS/logo_bmw1.png" alt="logo">
-                <nav id="menu_principal">
-                    <ul>
-                        <li><a href="#">Home</a></li>
-                        <li><a href="#news">Bikes</a></li>
-                        <li><a href="#produtos">Products</a></li>
-                        <li><a href="#">Blogs</a></li>
-                        <li><a href="#" id="service">Services</a></li>
-                        <li><button id="contato"><a href="#">Contact Us</a></button></li>
-                    </ul>
-                </nav>
-            </div>
-            <svg xmlns="http://www.w3.org/2000/svg" width="cover" height="4">
-                <path d="M-5 0.620133L3000 5" stroke="#FFF" stroke-dasharray="5 5" />
-            </svg>
-            <div id="banner_text">
-                <p id="texto_banner_01">The best way to explore your city</p>
-                <p id="texto_banner_02">Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-                    Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,
-                    when an unknown printertype and scrambled it to make.</p>
-            </div>
-            <div id="banner_button">
-                <button id="botao_banner_01"><a href="#">Book Now</a></button>
-                <button id="botao_banner_02"><a href="#">Test a ride</a></button>
+            <!-- Navegação Fixa -->
+            <nav class="navbar">
+                <div class="container-nav">
+                    <a href="#" class="logo">
+                        <img src="imagens/ARQUIVOS_EDITADOS/logo_bmw1.png" alt="BMW Motorrad Logo">
+                    </a>
+                    
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    
+                    <div class="menu-wrapper" id="menuWrapper">
+                        <ul class="menu-principal">
+                            <li><a href="#" class="menu-link active">Home</a></li>
+                            <li><a href="#news" class="menu-link">Bikes</a></li>
+                            <li><a href="#produtos" class="menu-link">Products</a></li>
+                            <li><a href="#news" class="menu-link">Blog</a></li>
+                            <li><a href="#footer" class="menu-link">Services</a></li>
+                            <li><button class="btn-contact"><a href="#footer">Contact Us</a></button></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span>✦ Make Life a Ride</span>
+                    </div>
+                    <h1 class="hero-title">
+                        The Best Way to<br>
+                        <span class="gradient-text">Explore Your City</span>
+                    </h1>
+                    <p class="hero-description">
+                        Experimente a liberdade sobre duas rodas com a engenharia alemã de precisão. 
+                        Cada BMW Motorrad é projetada para transformar cada jornada em uma aventura inesquecível.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary">
+                            <a href="#produtos">
+                                <span>Book Now</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </a>
+                        </button>
+                        <button class="btn-secondary">
+                            <a href="#news">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M10 6V10L13 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                <span>Test a Ride</span>
+                            </a>
+                        </button>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h3>100+</h3>
+                            <p>Anos de História</p>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <h3>50+</h3>
+                            <p>Modelos Disponíveis</p>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <h3>1M+</h3>
+                            <p>Pilotos Satisfeitos</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Scroll Indicator -->
+                <div class="scroll-indicator">
+                    <div class="mouse">
+                        <div class="wheel"></div>
+                    </div>
+                    <p>Scroll Down</p>
+                </div>
             </div>
         </header>
-        <section id="produtos">
-            <div class="linha1"></div>
-            <h1>Featured-Products</h1>
-            <div id="pdscrool">
-                <div id="prod">
-                    <div class="produtos">
-                        <a href="#"><img src="imagens/jaqueta2.png" alt="produto01"></a>
-                        <h2><a href="#">BMW-RIding jacket</a></h2>
+        <!-- Featured Products Section -->
+        <section id="produtos" class="section-products">
+            <div class="section-header">
+                <span class="section-badge">Premium Collection</span>
+                <h2 class="section-title">Featured Products</h2>
+                <p class="section-subtitle">Equipamentos de alta performance para verdadeiros entusiastas</p>
+            </div>
+            
+            <div class="products-container">
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="imagens/jaqueta2.png" alt="BMW Riding Jacket" class="product-image">
+                        <div class="product-badge">New</div>
+                        <div class="product-overlay">
+                            <button class="btn-quick-view">View Details</button>
+                        </div>
                     </div>
-                    <div class="produtos">
-                        <a href="#" class="s1.2"><img src="imagens/capacete2.png" alt="produto02"></a>
-                        <h2><a href="#">Arai-777 Helmett</a></h2>
+                    <div class="product-info">
+                        <h3 class="product-title">BMW Riding Jacket</h3>
+                        <p class="product-description">Jaqueta premium com proteção certificada</p>
+                        <div class="product-footer">
+                            <span class="product-price">R$ 1.899,00</span>
+                            <button class="btn-add-cart">
+                                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                    <path d="M6 16C6.55228 16 7 15.5523 7 15C7 14.4477 6.55228 14 6 14C5.44772 14 5 14.4477 5 15C5 15.5523 5.44772 16 6 16Z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M14 16C14.5523 16 15 15.5523 15 15C15 14.4477 14.5523 14 14 14C13.4477 14 13 14.4477 13 15C13 15.5523 13.4477 16 14 16Z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M1 1H3L3.4 3M5 11H14L17 3H3.4M5 11L3.4 3M5 11L3 14H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
-                    <div class="produtos">
-                        <a href="#"><img src="imagens/pneus.png" alt="produto03"></a>
-                        <h2><a href="#">Gopan tyres for GS</a></h2>
+                </div>
+
+                <div class="product-card featured">
+                    <div class="product-image-wrapper">
+                        <img src="imagens/capacete2.png" alt="Arai 777 Helmet" class="product-image">
+                        <div class="product-badge best-seller">Best Seller</div>
+                        <div class="product-overlay">
+                            <button class="btn-quick-view">View Details</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Arai 777 Helmet</h3>
+                        <p class="product-description">Capacete de alta segurança e conforto</p>
+                        <div class="product-footer">
+                            <span class="product-price">R$ 3.499,00</span>
+                            <button class="btn-add-cart">
+                                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                    <path d="M6 16C6.55228 16 7 15.5523 7 15C7 14.4477 6.55228 14 6 14C5.44772 14 5 14.4477 5 15C5 15.5523 5.44772 16 6 16Z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M14 16C14.5523 16 15 15.5523 15 15C15 14.4477 14.5523 14 14 14C13.4477 14 13 14.4477 13 15C13 15.5523 13.4477 16 14 16Z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M1 1H3L3.4 3M5 11H14L17 3H3.4M5 11L3.4 3M5 11L3 14H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="imagens/pneus.png" alt="Gopan Tyres for GS" class="product-image">
+                        <div class="product-badge">-15%</div>
+                        <div class="product-overlay">
+                            <button class="btn-quick-view">View Details</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Gopan Tyres for GS</h3>
+                        <p class="product-description">Pneus off-road de alta performance</p>
+                        <div class="product-footer">
+                            <span class="product-price">R$ 1.299,00</span>
+                            <button class="btn-add-cart">
+                                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                    <path d="M6 16C6.55228 16 7 15.5523 7 15C7 14.4477 6.55228 14 6 14C5.44772 14 5 14.4477 5 15C5 15.5523 5.44772 16 6 16Z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M14 16C14.5523 16 15 15.5523 15 15C15 14.4477 14.5523 14 14 14C13.4477 14 13 14.4477 13 15C13 15.5523 13.4477 16 14 16Z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M1 1H3L3.4 3M5 11H14L17 3H3.4M5 11L3.4 3M5 11L3 14H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
-        <section id="news">
-            <div class="linha2"></div>
-            <h1>Top News/ Blogs</h1>
-            <div id="newsscrool">
-                <div id="ne">
-                    <div class="news">
-                        <a href="#"><img class="news1" id="mt1" src="imagens/moto1.jpeg" alt="news01"></a>
-                        <div>
-                            <h2 class="t1"><a href="#" class="sumir">BMW M 1000 RR Debuts as a track
-                                    focused road logal motorcycle</a></h2>
-                            <button id="botao_news_01"><a href="#">Read More >>></a></button>
+        <!-- News & Blog Section -->
+        <section id="news" class="section-news">
+            <div class="section-header">
+                <span class="section-badge">Latest Updates</span>
+                <h2 class="section-title">Top News & Blog</h2>
+                <p class="section-subtitle">Fique por dentro das novidades do mundo BMW Motorrad</p>
+            </div>
+            
+            <div class="news-grid">
+                <article class="news-card large">
+                    <div class="news-image-wrapper">
+                        <img src="imagens/moto1.jpeg" alt="BMW M 1000 RR" class="news-image">
+                        <div class="news-category">Lançamento</div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M14 2H12V1H11V2H5V1H4V2H2C1.44772 2 1 2.44772 1 3V14C1 14.5523 1.44772 15 2 15H14C14.5523 15 15 14.5523 15 14V3C15 2.44772 14.5523 2 14 2Z" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M1 6H15" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                                15 Jan 2026
+                            </span>
+                            <span class="news-read-time">5 min read</span>
                         </div>
+                        <h3 class="news-title">BMW M 1000 RR Debuts as a Track-Focused Road Legal Motorcycle</h3>
+                        <p class="news-excerpt">A nova superbike da BMW combina tecnologia de MotoGP com homologação para ruas, oferecendo performance incomparável.</p>
+                        <a href="#" class="news-link">
+                            Read More
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <path d="M3 9H15M15 9L10 4M15 9L10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-image-wrapper">
+                        <img src="imagens/moto2.jpeg" alt="BMW R 1250 GS Adventure" class="news-image">
+                        <div class="news-category">Adventure</div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M14 2H12V1H11V2H5V1H4V2H2C1.44772 2 1 2.44772 1 3V14C1 14.5523 1.44772 15 2 15H14C14.5523 15 15 14.5523 15 14V3C15 2.44772 14.5523 2 14 2Z" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M1 6H15" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                                10 Jan 2026
+                            </span>
+                            <span class="news-read-time">4 min read</span>
                         </div>
-                        <div class="news">
-                            <a href="#"><img class="news2" id="mt2" src="imagens/moto2.jpeg" alt="news02"></a>
-                            <h2 class="t2"><a href="#" class="sumir">BMW R 1250 GS Adventure BS-6
-                                    Launching soon in Nepal !!!</a></h2>
-                            <button id="botao_news_02"><a href="#">Read More >>></a></button>
+                        <h3 class="news-title">BMW R 1250 GS Adventure BS-6 Launching Soon!</h3>
+                        <p class="news-excerpt">A lendária GS chega com novas tecnologias e melhorias para conquistar qualquer terreno.</p>
+                        <a href="#" class="news-link">
+                            Read More
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <path d="M3 9H15M15 9L10 4M15 9L10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-image-wrapper">
+                        <img src="imagens/moto3.jpeg" alt="BMW R 310 G" class="news-image">
+                        <div class="news-category">Roadster</div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <path d="M14 2H12V1H11V2H5V1H4V2H2C1.44772 2 1 2.44772 1 3V14C1 14.5523 1.44772 15 2 15H14C14.5523 15 15 14.5523 15 14V3C15 2.44772 14.5523 2 14 2Z" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M1 6H15" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                                5 Jan 2026
+                            </span>
+                            <span class="news-read-time">3 min read</span>
                         </div>
-                        <div class="news3">
-                            <a href="#"><img class="news3" id="mt3" src="imagens/moto3.jpeg" alt="news03"></a>
-                            <h2 class="t3"><a href="#" class="sumir">BMW R 310 G Launching s </a></h2>
-                            <button id="botao_news_03"><a href="#">Read</a></button>
+                        <h3 class="news-title">BMW G 310 R: Perfect for Urban Riders</h3>
+                        <p class="news-excerpt">Ágil, econômica e com DNA BMW. A roadster perfeita para a cidade.</p>
+                        <a href="#" class="news-link">
+                            Read More
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                <path d="M3 9H15M15 9L10 4M15 9L10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <!-- Footer -->
+        <footer id="footer">
+            <div class="footer-content">
+                <div class="footer-main">
+                    <div class="footer-brand">
+                        <img src="imagens/logo_bmw.png" alt="BMW Motorrad Logo" class="footer-logo">
+                        <p class="footer-description">
+                            BMW Motorrad representa mais de 100 anos de paixão, inovação e excelência na 
+                            engenharia de motocicletas. Experimente a liberdade sobre duas rodas.
+                        </p>
+                        <div class="footer-social">
+                            <a href="#" class="social-link facebook" aria-label="Facebook">
+                                <img src="imagens/logo_facebook.png" alt="">
+                            </a>
+                            <a href="#" class="social-link instagram" aria-label="Instagram">
+                                <img src="imagens/logo_instagram.png" alt="">
+                            </a>
+                            <a href="#" class="social-link youtube" aria-label="YouTube">
+                                <img src="imagens/logo_youtube.png" alt="">
+                            </a>
                         </div>
                     </div>
-                </div>
-        </section>
-        <footer>
-            <div id="informacoes">
-                <div class="sobre">
-                    <img src="imagens/logo_bmw.png" alt="logo">
-                    <p class="sumir">Lorem ipsum is a placeholder text commonly used to demonstrate the visual form
-                        of a document or a typeface without relying on meaningful content.</p>
-                </div>
-                <div class="contatos">
-                    <h2>Contact</h2>
-                    <nav id="contatos">
-                        <ul>
-                            <li><a href="#">About us</a></li>
-                            <li><a href="#">Contact us</a></li>
-                            <li><a href="#">Find a showroom</a></li>
-                            <li><a href="#">Find a service center</a></li>
+
+                    <div class="footer-links">
+                        <h3 class="footer-heading">Contact</h3>
+                        <ul class="footer-menu">
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">Find a Showroom</a></li>
+                            <li><a href="#">Find a Service Center</a></li>
+                            <li><a href="#">Career Opportunities</a></li>
                         </ul>
-                    </nav>
-                </div>
-                <div class="horarios">
-                    <h2>Opening Hours</h2>
-                    <div class="horarios1">
-                        <h3 id="horarios_bold">Sales Department</h3>
-                        <h3>Monday - Saturday</h3>
-                        <h3>09.00 AM - 05.00 PM</h3>
                     </div>
-                    <div class="horarios2">
-                        <h3 id="horarios_bold">Services Department</h3>
-                        <h3>Everyday 09.00 AM - 08.00 PM</h3>
+
+                    <div class="footer-hours">
+                        <h3 class="footer-heading">Opening Hours</h3>
+                        <div class="hours-block">
+                            <h4>Sales Department</h4>
+                            <p>Monday - Saturday</p>
+                            <p class="time">09:00 AM - 05:00 PM</p>
+                        </div>
+                        <div class="hours-block">
+                            <h4>Service Department</h4>
+                            <p>Every Day</p>
+                            <p class="time">09:00 AM - 08:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="footer-newsletter">
+                        <h3 class="footer-heading">Newsletter</h3>
+                        <p>Receba novidades e ofertas exclusivas</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Seu e-mail" required>
+                            <button type="submit" aria-label="Subscribe">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </form>
                     </div>
                 </div>
-                <div class="redes">
-                    <h2>Follow us on:</h2>
-                    <a href="#"><img src="imagens/logo_facebook.png" alt="facebook"></a>
-                    <a href="#"><img src="imagens/logo_instagram.png" alt="instagram"></a>
-                    <a href="#"><img src="imagens/logo_youtube.png" alt="youtube"></a>
+
+                <div class="footer-bottom">
+                    <div class="footer-divider"></div>
+                    <div class="footer-copyright">
+                        <p>&copy; 2026 BMW Motorrad. All Rights Reserved.</p>
+                        <p class="footer-credits">Designed by Victor Mascarenhas & Thiago Guilherme</p>
+                    </div>
                 </div>
-            </div>
-            <div id="copyright">
-                <h3>© Copyright BMW All Rights Reserved. Designed by Victor Mascarenhas e Thiago Guilherme.</h3>
-                <div class="linha4"></div>
             </div>
         </footer>
     </main>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const menuWrapper = document.getElementById('menuWrapper');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+        
+        mobileMenuToggle.addEventListener('click', () => {
+            mobileMenuToggle.classList.toggle('active');
+            menuWrapper.classList.toggle('active');
+            mobileMenuOverlay.classList.toggle('active');
+            document.body.classList.toggle('menu-open');
+        });
+        
+        mobileMenuOverlay.addEventListener('click', () => {
+            mobileMenuToggle.classList.remove('active');
+            menuWrapper.classList.remove('active');
+            mobileMenuOverlay.classList.remove('active');
+            document.body.classList.remove('menu-open');
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href !== '') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        
+                        // Close mobile menu if open
+                        mobileMenuToggle.classList.remove('active');
+                        menuWrapper.classList.remove('active');
+                        mobileMenuOverlay.classList.remove('active');
+                        document.body.classList.remove('menu-open');
+                    }
+                }
+            });
+        });
+
+        // Navbar Scroll Effect
+        let lastScroll = 0;
+        const navbar = document.querySelector('.navbar');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all product cards and news cards
+        document.querySelectorAll('.product-card, .news-card, .section-header').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add parallax effect to hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroSection = document.querySelector('.hero-section');
+            if (heroSection && scrolled < window.innerHeight) {
+                heroSection.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
 </body>
 
 </html>
